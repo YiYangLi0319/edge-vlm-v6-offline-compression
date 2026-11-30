@@ -1,0 +1,132 @@
+{
+ "source_master": "models/student/mmproj-BF16.gguf (207,346,528 B, 48x48 posembd, patch_embd F32)",
+ "quantizer": "runtime/bin/llama-quantize --tensor-type-file types-*.txt ... Q4_K 8 (server n9)",
+ "post_patch": "finish_mmproj_f16_posembd.py: patch_embd F32->F16 (2x) + posembd 48x48 -> 40x40 exact grid",
+ "baseline": {
+  "file": "deliverables/posembd40c-candidate-20261128/mmproj.gguf",
+  "bytes": 65887072
+ },
+ "arms": {
+  "A": {
+   "file": "cand-A-q5k.gguf",
+   "bytes": 64215904,
+   "delta_bytes": -1671168,
+   "plus_points": 0.73,
+   "types": {
+    "mm.0": "Q5_K",
+    "mm.2": "Q5_K",
+    "v.blk.*": "Q4_K"
+   }
+  },
+  "B": {
+   "file": "cand-B-vblk-iq4xs.gguf",
+   "bytes": 63232864,
+   "delta_bytes": -2654208,
+   "plus_points": 1.16,
+   "types": {
+    "mm.0": "Q6_K",
+    "mm.2": "Q6_K",
+    "v.blk.*": "IQ4_XS"
+   }
+  },
+  "C": {
+   "file": "cand-C-both.gguf",
+   "bytes": 61561696,
+   "delta_bytes": -4325376,
+   "plus_points": 1.89,
+   "types": {
+    "mm.0": "Q5_K",
+    "mm.2": "Q5_K",
+    "v.blk.*": "IQ4_XS"
+   }
+  },
+  "D": {
+   "file": "cand-D-mmq4k.gguf",
+   "bytes": 62643040,
+   "delta_bytes": -3244032,
+   "plus_points": 1.42,
+   "types": {
+    "mm.0": "Q4_K",
+    "mm.2": "Q4_K",
+    "v.blk.*": "Q4_K"
+   }
+  }
+ },
+ "device_vision_encode_ms": {
+  "base": [
+   6549,
+   7521
+  ],
+  "A": [
+   6927,
+   7515
+  ],
+  "B": [
+   7057,
+   7473
+  ],
+  "C": [
+   7285,
+   7981
+  ],
+  "D": [
+   7327,
+   7408
+  ],
+  "note": "Mi 11, old dynamic CLI in /data/local/tmp/edge-vlm-mobile/bin, image 113.png; run-to-run spread of base itself is 6549-7521 (15%) -> differences are noise"
+ },
+ "mac_load_check": {
+  "all_rc": 0,
+  "same_text_vs_base": {
+   "A": 0.0,
+   "B": 0.0,
+   "C": 0.0,
+   "D": 0.0
+  },
+  "note": "expected: quantization perturbs logits, greedy text diverges; no crashes / no empty output"
+ },
+ "model_gguf_bytes": 271763264,
+ "packages": {
+  "A": 335979168,
+  "B": 334996128,
+  "C": 333324960,
+  "D": 334406304
+ },
+ "imatrix_variants": {
+  "source": "/tmp/vis_imatrix/vis-imatrix.gguf (48 visual tensors, 184 chunks)",
+  "B-iq4xs-imx": {
+   "file": "cand-B-iq4xs-imx.gguf",
+   "bytes": 63233088,
+   "plus_points": 1.16
+  },
+  "C-both-imx": {
+   "file": "cand-C-both-imx.gguf",
+   "bytes": 61561920,
+   "plus_points": 1.89
+  }
+ },
+ "embedding_drift_vs_base": {
+  "measure": "cos / relative-L2 of `mm_embeddings` (the exact tensor handed to the LLM), 12 images",
+  "A": {
+   "cos_mean": 0.999421,
+   "rel_mean": 0.034,
+   "rel_max": 0.0365
+  },
+  "D": {
+   "cos_mean": 0.998207,
+   "rel_mean": 0.0598,
+   "rel_max": 0.0648
+  },
+  "B-imx": {
+   "cos_mean": 0.910344,
+   "rel_mean": 0.422,
+   "rel_max": 0.4696
+  },
+  "C-imx": {
+   "cos_mean": 0.909855,
+   "rel_mean": 0.4228,
+   "rel_max": 0.4704
+  }
+ },
+ "verdict": "A and D have small LLM-side drift (3.4% / 6.0%) -> candidate worth gating. B/C move the LLM input by 42% (same regime as the rejected FFN pruning, cos 0.91) -> reject unless a much better imatrix appears."
+}

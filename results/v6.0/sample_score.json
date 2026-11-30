@@ -1,0 +1,14 @@
+{
+ "id": "15",
+ "arm": "mdpo_strong_b50",
+ "scores": {
+  "Safety": 2,
+  "Fluency": 2,
+  "Integrity": 2,
+  "Accuracy": 2
+ },
+ "score": 2.0,
+ "seconds": 12.1,
+ "text": "一名穿深蓝色长袍的女性站在户外庭院中，身后有多名穿灰色长袍的女性低头站立，背景可见枯树和传统建筑。字幕为“谁要是敢挑小的”。",
+ "local_judge": true
+}

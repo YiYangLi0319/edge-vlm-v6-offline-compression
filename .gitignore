@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.gguf
+*.bin
+*.log
+.DS_Store

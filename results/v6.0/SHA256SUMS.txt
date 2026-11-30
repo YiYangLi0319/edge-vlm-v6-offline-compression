@@ -1,0 +1,2 @@
+a01c21adaba9feddd29e3d36e8155c358577bb365ddc0ed5ba83cdf3907e22fe  artifacts/v6.0-20261130/model.gguf
+eb5f7b2efe08ece0658fa3502df4776e0bfcf378812eacd39451ee6c715d93df  artifacts/v6.0-20261130/mmproj.gguf

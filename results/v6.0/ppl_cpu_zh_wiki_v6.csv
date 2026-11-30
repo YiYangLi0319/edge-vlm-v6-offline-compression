@@ -1,0 +1,2 @@
+﻿model,model_file,lang,ppl,ppl_stddev,chunks_processed,context_size,compute_time_sec,status,error_msg
+v6.0-20261130/model,model.gguf,zh_wiki,34.4674,0.2335,204,2048,88.25,ok,

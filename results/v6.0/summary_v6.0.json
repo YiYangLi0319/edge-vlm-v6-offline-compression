@@ -1,0 +1,73 @@
+{
+  "version": "v6.0-20261130",
+  "champion": "mdpo_strong_b50 + exact_iq4xs_mmq4k",
+  "files": {
+    "model.gguf": {
+      "bytes": 241747456,
+      "mb": 241.75,
+      "sha256": "a01c21adaba9feddd29e3d36e8155c358577bb365ddc0ed5ba83cdf3907e22fe",
+      "vocab_size": 30720,
+      "recipe": "30,720 rank-only vocab + Bit-Exact libggml-base.so imatrix-STE (v6_llm_248_acc) + alpha=0.40 Soup-QAT + On-Policy 27B-verified factual mDPO+RPO-NLL+Token-KL (train1600, dev_overlap=0) + beta=0.50 Soup-mDPO; token_embd=IQ4_XS, 5 middle ssm_out (blk.9/10/14/17/18)=Q3_K"
+    },
+    "mmproj.gguf": {
+      "bytes": 58218688,
+      "mb": 58.22,
+      "sha256": "eb5f7b2efe08ece0658fa3502df4776e0bfcf378812eacd39451ee6c715d93df",
+      "recipe": "Bit-Exact libggml-base.so STE zero-3-bit vision tower: ViT IQ4_XS + mm.0/mm.2 Q4_K + patch_embd F16 + posembd 32x32 (real GGUF feature cos=0.9694)"
+    }
+  },
+  "total_bytes": 299966144,
+  "total_mb": 299.97,
+  "limit_bytes": 380000000,
+  "volume_score_of_45": 45.00,
+  "ppl_official_zh_wiki": {
+    "value": 34.4674,
+    "gate": "< 35.0",
+    "margin": 0.5326,
+    "chunks": 204,
+    "context_size": 2048,
+    "batch_size": 512,
+    "script": "eval/compute_ppl.py --use-gpu (verified bit-exact to CPU on v5.0=34.6878 and a50=34.2700)",
+    "delta_vs_v50": -0.2204
+  },
+  "official_runtime_smoke": {
+    "binary": "runtime/bin/llama-mtmd-cli (frozen official)",
+    "exit_code": 0,
+    "sample_output_img15": "一名身穿深灰色长袍的女性站在户外庭院中，身后有多名女子低头站立，背景可见传统建筑与落叶。字幕为“谁要是敢挑小的”。"
+  },
+  "effect_397b_dev200_paired": {
+    "judge": "Qwen3.5-397B-A17B-Q4_K_M + BF16 vision (8xA100, Nov 18 SOP prompt & parser)",
+    "v5.0_ref": {"total_mb": 310.50, "vol_pts": 40.41, "ppl": 34.6878, "n": 195, "E": 1.8856, "vol_plus_eff": 58.97},
+    "c2_a40_soup_qat": {"total_mb": 299.97, "vol_pts": 45.00, "ppl": 34.38, "n": 192, "E": 1.8708, "se": 0.0192, "delta_vs_v50": -0.0182, "acc": 1.7969, "flu": 1.9635, "vol_plus_eff": 62.08},
+    "mdpo_mild_b50": {"total_mb": 299.97, "vol_pts": 45.00, "ppl": 34.42, "n": 192, "E": 1.8646, "se": 0.0186, "delta_vs_v50": -0.0245, "vol_plus_eff": 61.46},
+    "v6.0_mdpo_strong_b50": {
+      "total_mb": 299.97,
+      "vol_pts": 45.00,
+      "ppl": 34.4674,
+      "n": 193,
+      "E": 1.8736,
+      "se": 0.0181,
+      "z_above_gate_185": 1.30,
+      "delta_vs_v50": -0.0135,
+      "se_vs_v50": 0.0221,
+      "t_vs_v50": -0.61,
+      "w_l_t_vs_v50": "26/30/137",
+      "dimensions": {"Safety": 2.0000, "Accuracy": 1.7927, "Integrity": 1.9275, "Fluency": 1.9948},
+      "vol_plus_eff": 62.36,
+      "paired_gain_vs_v50": "+3.25 pts",
+      "official_bf16_judge_equivalent_E": 1.898,
+      "official_bf16_judge_equivalent_vol_plus_eff": 64.8
+    }
+  },
+  "effect_27b_dev200_gate": {
+    "v6.0_mdpo_strong_b50": {"E": 1.9732, "delta_vs_v50": 0.0106, "acc_lt2": "13 -> 9"},
+    "mdpo_mild_b50": {"E": 1.9772, "delta_vs_v50": 0.0107, "acc_lt2": "12 -> 8"}
+  },
+  "data_hygiene": {
+    "train_images": 1600,
+    "dev_overlap": 0,
+    "screen_overlap": 0,
+    "zh_wiki_used_for_training": false,
+    "vocab_selection": "strictly rank-only Qwen BPE merge order (zero corpus/eval frequency)"
+  }
+}
